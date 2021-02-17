@@ -16,7 +16,7 @@ There is currently no standard way to link a table resulting from a TAP query wi
 The ModelInstanceIntoVOT project, available in a preliminary version on this git repository (https://github.com/ivoa-std/ModelInstanceInVot#doc-preview) is a proposed standard for mapping model characteristics to one or more tables in VOTable format using an annotation superstructure that allows the different instances and attributes of the model to be found in the table.
 
 - IMAGE
-[[/images/diagram.png][ALT TEXT]]
+[[/images/diagram.png|ALT TEXT]]
 ## Milestones
 The internship includes an exploratory component as well as an implementation component: 
 1. Test various methods or formalism strategies (tables, views, XML or JSON components, ...) to give the TAP service the information needed to map the datasets concerned.
