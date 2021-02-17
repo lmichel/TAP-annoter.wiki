@@ -1,5 +1,5 @@
 Welcome to the TAP-annoter wiki!
 
-Intership [subject](subject)
+Internship [subject](subject)
 
-Intership [roadmap](roadmap)
+Internship [roadmap](roadmap)
