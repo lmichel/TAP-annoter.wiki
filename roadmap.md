@@ -17,4 +17,7 @@ Note: This roadmap could be shifted to a Github project
   * Evaluation
     * deployment cost
     * flexibility
-* **MILESTONE #1**: Selection of one way to attach the model elements with the TAP data
+* **MILESTONE #1**: Selection of one method to attach the model elements with the TAP data
+* Implementation of the model data in the TAP service
+  * by hand
+  * tools automating the process
