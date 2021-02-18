@@ -10,3 +10,11 @@ Note: This roadmap could be shifted to a Github project
   * Choice of a complex data set matching the model
   * Building by hand annotated query responses
   * Building a set of test queries
+* **MILESTONE #1**: Formatting the information requested to associate a model with a set of table
+* Investigate different ways to attach the model elements with the TAP data
+  * TAP_SCHEMA extension
+  * View generation
+  * Evaluation
+    * deployment cost
+    * flexibility
+* **MILESTONE #1**: Selection of one way to attach the model elements with the TAP data
