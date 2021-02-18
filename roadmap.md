@@ -17,7 +17,18 @@ Note: This roadmap could be shifted to a Github project
   * Evaluation
     * deployment cost
     * flexibility
-* **MILESTONE #1**: Selection of one method to attach the model elements with the TAP data
+* **MILESTONE #2**: Selection of one method to attach the model elements with the TAP data
 * Implementation of the model data in the TAP service
   * by hand
   * tools automating the process
+* **MILESTONE #3**: Choosing an annotation scheme
+* Annotation engine
+  * Define a set of test queries
+  * Add to Voltt an annotation layer
+  * Check whether a query can be _annotable_ or not
+  * Write a script able to parse annotated query responses
+* **MILESTONE #4** Provide a documentation for the whole process, from the DB creation to the qury result parsing
+* Investigate queries over complex objects
+  * Impact on the query syntax
+  * Generation of multitable responses
+  * How to plug it over Voltt
