@@ -6,4 +6,6 @@ Ensuite on édite les fichiers de volt pour donner les bons paramètres.
 
 ERREUR : une colonne n'existerait pas dans la table (elle existe pourtant bien en local) -> je chercherai une solution plus tard
 
-On a fait un visio pour planifier la suite -> je dois regarder et utiliser le code python pour le comprendre
+On a fait un visio pour planifier la suite -> je dois regarder et utiliser le code python pour le comprendre.
+
+J'ai lu certaines parties du code (4xmm_detections, mapping_generator, quelques appender, Vodml instance...) mais j'ai du mal à comprendre les liens entre chaque parties et comment elles interagissent entre elles. Il y aussi un problème de module qui ne veut pas s'importer correctement, j'ai essayé de regarder comment fixer le problème mais je n'ai pas trouvé la solution (sachant que je rencontre le même problème sous Windows et Linux).
