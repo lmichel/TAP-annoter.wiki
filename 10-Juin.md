@@ -20,4 +20,8 @@ Ensuite, on va venir utiliser la méthode append_measure, qui est un peu le cent
 
 Je me pose une question : pourquoi ne pas avoir défini les classes des différents appenders comme des classes filles de parameters_appender ?
 
+_Reponses: _
+_- un certain nombre de fonctions sont communes à tous les appender, cela permet de les factoriser_
+_- Cela permet aussi d'utiliser le polymorphisme au niveau de build_annotations: tous les appenders sont des parameters_appender et peuvent etre traités comme tels sans se préoccuper de leur classes réelles._
+
 Il me reste à bien comprendre le fonctionnement de append_parameter, je dois me documenter sur le module etree.
