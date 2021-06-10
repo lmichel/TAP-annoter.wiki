@@ -19,3 +19,5 @@ On fait matcher ce champ avec les noms des mesures usuelles, et on créé l'"app
 Ensuite, on va venir utiliser la méthode append_measure, qui est un peu le centre du mapping, pour venir écrire dans notre fichier donné par le output_mapping_path. On notera que les appenders utilisent tous le parameter_appender, qui est je pense la grosse fonction qui vient donner toute la cohérence au code (si j'ai compris comment ça marchait).
 
 Je me pose une question : pourquoi ne pas avoir défini les classes des différents appenders comme des classes filles de parameters_appender ?
+
+Il me reste à bien comprendre le fonctionnement de append_parameter, je dois me documenter sur le module etree.
