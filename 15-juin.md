@@ -2,3 +2,7 @@
  
 
 Je dois installer les libs pour ne plus avoir les erreurs dans Eclipse. Ensuite il faudra surcharger la méthode writeHeader de la classe VOTable pour écrire quelque chose de basique dans une VOTable pour avoir un point d'entrée.
+
+## Setup du serveur
+
+Pour réussir à setup le serveur il a déjà fallut régler le problème des librairies, il fallait toutes les importer (lire le README de vollt si jamais il y a des soucis pour ça). Ensuite, il faut créer un nouveau serveur Tomcat dans Eclipse (il y a des fois des pbs de chemin mais la solution est disponible en ligne sur Stack Overflow). Une fois qu'on a fait ça il faut charger les librairies dans Tomcat (toutes ne sont pas nécessaires) mais aussi ajouter les fichiers sources du projet. Il faut aussi modifier le fichier web.xml qui est un peu caché par Eclipse dans main/webapp. Une fois que tout ceci est fait il faut importer le context.xml et le tap properties en les remplissant correctement, pour avoir le détail on peut chercher TAPtuto CDS sur Google. Après tout ça tout devrait fonctionner normalement. 
