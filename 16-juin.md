@@ -7,3 +7,8 @@ J'ai trouvé une librairie qui me semble appropriée pour le JSON : https://gith
 La doc est disponible ici : https://stleary.github.io/JSON-java/index.html
 
 Pour le traitement du XML je pense que Grégory a déjà une lib ou du moins une manière de le traiter, je vais relire la réponse au mail et si elle n'est pas complète je lui demanderais.
+   ** Réponse FB. En regardant le code de Gregory que je viens de poster sur ce repository dans "Code" je pense qu'il suffirait d'avoir des méthodes qui écrivent chaque élément avce  des lignes comme çà et des appels récursifs
+      out.write("<INSTANCE dmrole=\""+var_role+"\" dmtype=\""+var_type+"\"  >");
+
+je suis pas sur qu'on ait besoin de réutiliser du parsing d'xml ????
+        
