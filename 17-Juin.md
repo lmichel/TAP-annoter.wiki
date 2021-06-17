@@ -13,3 +13,7 @@ Pour la suite : parser la requête envoyé pour choisir d'annoter si on a un SEL
 Le parsing pourra être plus poussé par la suite avec un ADQL parser (cf mail de Grégory)
 
 Il faut demander à Grégory si on travaille sur un fork de vollt ou non, et il faut aussi demander si on peut mettre un autre format que binary pour la VOTable.
+
+J'ai parsé la requête de manière très simple et ça fonctionne bien.
+
+J'ai commencé à essayer de "traduire" le python mais ça ne compile plus.
