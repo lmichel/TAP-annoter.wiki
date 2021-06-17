@@ -13,4 +13,10 @@ Pour le traitement du XML je pense que Grégory a déjà une lib ou du moins une
       out.write("<INSTANCE dmrole=\""+var_role+"\" dmtype=\""+var_type+"\"  >");
 
 je suis pas sur qu'on ait besoin de réutiliser du parsing d'xml ????
+
+  ** Réponse à la réponse**
+
+Pour l'instant non étant donné qu'on ne va pas faire ça à la volée mais pour plus tard une fois qu'on aura fini le modèle "à la main" on devrait en avoir besoin non ? (pour écrire le json j'entends)
+
+
         
