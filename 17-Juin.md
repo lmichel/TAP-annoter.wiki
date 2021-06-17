@@ -5,3 +5,5 @@ J'ai eu un problème ce matin. Note : si on charge une librairie dans le build p
 Je peux envoyer le .jar par mail si il faut.
 
 J'ai donc essayé de parser un json et d'écrire des mots correspondant à ce qu'il y avait dans le json. Ca a fonctionné.
+
+Je commence à coder le mapping et je réfléchis à une chose : dans le python on a directement le fichier dans lequel on va écrire et le fonctionnement est quelque peu différent dans le TAP car c'est la méthode writeHeader qui gère les écritures. J'ai pensé à 2 solutions : soit on va créer une chaine de caractères avec tout le mapping dedans et on le print dans writeHeader (sachant que les \n font des newlines; je l'ai testé) mais ça me paraît lourd en mémoire pour de grosses données ce qui pourrait rendre le processus très lent. Autrement, on pourrait passer le BufferedWriter out en paramètre de nos méthodes et on écrit directement dedans en appelant ces méthodes depuis writeHeader (ce qui me paraît le moins gourmand et le plus simple)
