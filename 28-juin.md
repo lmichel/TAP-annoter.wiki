@@ -1,0 +1,1 @@
+Il faut que le code puisse parser du XML, un DOM parser va être mis en place à cet effet et il sera présent dans les appenders. Une classe va être créé qu'on appellera dans tout les appenders. 
