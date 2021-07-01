@@ -1,1 +1,3 @@
 On va quand même mettre un parser XML en place finalement, même si c'est un peu lourd à mettre en place ça sera plus propre. A cet effet, on a une page qui explique bien comment le faire : https://www.jmdoudoux.fr/java/dej/chap-dom.htm
+
+Un TreeWalker va permettre de se déplacer librement dans le fichier et de remplir hiérarchiquement les champs que l'on souhaite. On abandonne la stratégie qui était de mise jusque la, il n'y a plus que la méthode build annotations qui va s'occuper des globals en même temps.
