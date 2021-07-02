@@ -1,0 +1,1 @@
+Le genericMeasureAppender a été codé, il n'est pas entièrement débuggué. Il y a des soucis de cast car le texte à l'interieur des balises est considéré comme un noeud (reglé).
