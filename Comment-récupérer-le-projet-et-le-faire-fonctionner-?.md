@@ -1,0 +1,60 @@
+# Mise en garde
+
+Ce tutoriel fonctionne sous Ubuntu et plus largement sous Linux, je ne garantis pas le fonctionnement sur d'autres systèmes d'exploitations. Je ne détaillerai pas les installations des différents softwares nécessaires car des tutoriels existent à ces sujets.
+
+# Récupérer les fichiers
+
+Il faut tout d'abord faire un clone grâce à la commande : git clone --recurse-submodules (elle permet de copier en même temps les fichiers du submodule vollt).
+
+# Packages à installer
+
+Un certain nombre d'installations est nécessaire, il faut installer Eclipse for Java EE developpers. Il faut aussi installer java 11 ainsi que le jdk associé. Il faut aussi installer Tomcat 9, nécessaire à la mise en place du serveur. PostgreSQL sera nécessaire (on peut sans doute utiliser MySQL ou autre mais ce tuto utilisera les commandes de Postgre).
+
+Une fois tout ces packages installés, vous-êtes prêt à configurer votre machine pour utiliser le projet.
+
+# Le serveur
+
+Nous allons utiliser un serveur Apache Tomcat pour faire fonctionner l'application. Pour la configuration, il faudra en particulier regarder les fichiers contenus dans src/main/webapps. La configuration est déjà prévue pour les tables que j'ai essayé, mais si vous voulez changer de table il faudra adapter le fichier FICHIER_TAP.xml en conséquence (se baser sur le modèle de ce qui a déjà été fait, ça se comprend assez bien). Il faut aussi ensuite créer ce serveur dans Eclipse. Pour ce faire, il faut aller dans File -> New -> Other -> Server -> Sélctionner Tomcat v9.0 server avec Apache Tomcat v9.0 comme Runtime environment. Une fois le serveur crée, il faut ouvrir la perspective serveur depuis Window -> Show View -> Servers. D'ici, vous pourrez double cliquer sur le serveur pour voir apparaître une fenêtre de configuration. Ici, il faudra s'assurer que Tomcat admin port est à 8008, et mettre le port HTTP/1.1 à 8081.
+
+# La config Eclipse
+
+La config Eclipse peut-être un peu fastidieuse. Il s'agit tout d'abord d'ouvrir le projet depuis File -> Open projects from file System et sélectionner le clone du git effectué au préalable. Une fois le projet ouvert, il faut configurer certaines choses : 
+
+- Le buildpath en allant regarder dans lib (au niveau de vollt) et dans lib (au niveau de tap_annoter) et en faisant clic droit sur chaque .jar -> add to buildpath.
+
+- Le classpath, on fait un clic droit sur le projet -> Properties -> Java Build Path -> Add Folder et il faut ajouter les dossiers src et test de vollt, src de tap_annoter, mapping_components et usecases_conf de tap_annoter (dans config).
+
+- Le deployement assembly, on fait clic droit sur le projet -> Properties -> Deployment assembly puis on clique sur add et on ajoute tout les libs (avec Add -> Build path entries), avec pour deploy path WEB-INF/lib (automatique normalement), puis les sources de vollt et tap_annoter (Add -> Folder), avec pour deploy path WEB-INF/classes, on déploit aussi usecases_conf et mapping_components dans ce dossier (automatique normalement toujours), puis on deploie enfin webapp (main/src/webapps) dans ce même dossier.
+
+Une fois ceci fait, votre config Eclipse devrait être prête.
+
+# La BDD
+
+Les tables sur lesquelles vous voulez travailler doivent être dans votre BDD en local. Pour ce faire, nous allons utiliser PostgreSQL comme indiqué plus haut.
+Il va falloir créer une base que vous appelerez base_tap (ou autrement mais il faudra modifier la ligne 8 du fichier context.xml dans META-INF) avec la commande create_db base_tap. A noter que si vous n'avez pas les bons droits, cela ne fonctionnera pas. Personnelement j'ai palié au problème lors du lancement de postgres en le lançant avec sudo -u postgres -i, mais je sais qu'il y a des solutions plus propres.
+
+Il faut aussi créer le user tap_user grâce à la commande createuser 
+
+tap_user -W pass (encore une fois, libre à vous de changer ce nom et ce mot de passe mais il faudra aller modifier context.xml)
+
+Vous pouvez ensuite aller dans psql en utilisant la commande psql base_tap (ou l'autre nom que vous aurez choisi).
+
+Ensuite il faudra créer les schémas dans lesquelles vous voulez mettre votre table, chez moi ils sont appelés chandra et column_grouping, si vous ne mettez pas les mêmes noms il faudra adapter le FICHIER_TAP.xml dans webapps.
+
+Pour éviter les problèmes de droit, on fera un GRANT ALL on votre_schema TO votre_user;
+
+Ceci étant fait, il va falloir créer les tables à proprement parler. Pour ce faire, on va d'abord utiliser la commande CREATE TABLE avec toutes les colonnes et leur datatype. 
+
+:warning: Si il y a des majuscules dans les noms, il convient d'utiliser des quotes (préferez ' qui a tendance à moins planter que ").
+
+Le nom des tables doit aussi être le même que dans le FICHIER_TAP.xml. 
+
+Une fois vos tables créés, il faut les remplir. Pour ce faire, le plus simple est d'utiliser un format tsv (obtenu sur vizier par exemple) avec la commande COPY. Personnelement, j'ai tendance à l'utiliser avec des barres verticales de cette manière : COPY nom_de_la_table FROM 'chemin du fichier' DELIMITER '|' NULL'';
+
+:warning: Si il y a des champs vides dans votre table, assurez vous qu'ils correspondent à la chaine que vous avez spécifier dans NULL ci-dessus.
+
+Une fois que cette commande est passée, vous en avez normalement terminé avec les bases de données. N'oubliez pas que les noms de table sont TOUJOURS de la forme : nom_du_schéma.nom_de_table et que vous ne pouvez pas mettre de '.' dans un nom de table.
+
+# L'utilisation
+
+Maintenant que tout est prêt, vous allez pouvoir utiliser l'application en démarrant votre serveur (clic droit sur le projet -> Run as -> Run on server). Ensuite, ouvrez un navigateur de votre choix et aller à l'adresse : localhost:8081/TAP-Annoter. Vous devriez arriver sur une interface de TAP dans laquelle vous allez pouvoir éxecuter vos requêtes. Attention à bien sélectionner le format votable/td si vous voulez utiliser le mapping.
