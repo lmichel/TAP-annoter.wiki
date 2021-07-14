@@ -44,42 +44,42 @@ notre retour sur la phase de documentation des programmes et Readme associés
      * colonnes groupéees ds Vizier catalog archiove
      * Chandra via  Vizier
 
-fil rouge pour le debut:
-la notion de modèle de données  votable est un modèle
-en soi : description des colonnes.
+   * fil rouge pour le debut:
+   la notion de modèle de données  votable est un modèle en soi : description des colonnes.
 
-si on veut manipuler des concepts objects ‘Metier’ longlatposition, photometry etc , on a besoin de reunir les colonnes dans des structures d objets .
-les modèles Metier des données astronomiques sont définis dans l’observatoire Virtuel et standardisés .
+   si on veut manipuler des concepts objects ‘Metier’ longlatposition, photometry etc , on a besoin de reunir les colonnes dans des     structures d objets .
+   les modèles Metier des données astronomiques sont définis dans l’Observatoire Virtuel et standardisés .
 
-il s’agit donc d’habiller(décorer)  les VOtables avec des métadonnées décrivant ,
--une reference d’un modèle existant , ici MANGO ( lien)  et
--les classes de ce modèle effectivement utilisées/utilisables  pour interpréter le contenu des colonnes .
+   il s’agit donc d’habiller(décorer)  les VOtables avec des métadonnées décrivant
+   - une reference d’un modèle existant , ici MANGO ( lien)  et
+   - les classes de ce modèle effectivement utilisées/utilisables  pour interpréter le contenu des colonnes .
 
-perspectives :
-1- épurer les instances dont les attributs sont vides
-    - modif de l'appender : mettre une instance vide pour une erreur si ses attributs sont notset (vides)
+ * Perspectives après la fin du stage :
+   1. épurer les instances dont les attributs sont vides
+    modif de l'appender : mettre une instance vide pour une erreur si ses attributs sont notset (vides)
 
-ex:
-if  all attribute notset  alors , écrire une instance vide .
-a définir: a quel étape faut il effectuer ce nettoyage?
-cf le moment ou on agit sur les valeurs vides et on les met en  « notset »
-2- naviguer dans XML
-xquery : permet de naviguer dans des documents XML
-permettrait de verifier que les documents de Frame existent bien
-et que les dmref= vont déboucher sur un vrai document.
+   ex:
+     if  all attribute notset  alors , écrire une instance vide .
+     a définir: a quel étape faut il effectuer ce nettoyage?
+     cf le moment ou on agit sur les valeurs vides et on les met en  « notset »
 
-3- rajouter un logger
-mode debug qui les active ou non le tracé des sorties et erreurs.
+   2. naviguer dans XML
+     xquery : permet de naviguer dans des documents XML
+     permettrait de verifier que les documents de Frame existent bien
+     et que les dmref= vont déboucher sur un vrai document.
 
-4- quelles données  pour ajuster le json config au vol /
-c’est à dire faire un peu d ‘inférence , a partir de Ucd , Units , et structure pour construire un fichier mytable.mango.config.json
-capable de suggérer les classes Mango a utiliser
+   3. rajouter un logger
+     mode debug qui les active ou non le tracé des sorties et erreurs.
 
-ex s’il y a une ucd =pos.eq —> chercher les motifs de ra, dec ou lon, lat et les erreurs
-s’il y a  une ucd=phot —> chercher les colonnes qui peuvent remplir une magnitude, etc .
+   4. quelles données  pour ajuster le json config au vol /
+     c’est à dire faire un peu d ‘inférence, à partir des UCD, Units, et structure pour construire un fichier mytable.mango.config.json
+     capable de suggérer les classes Mango a utiliser
 
-cela ferait appel a du raisonnement connaissant le modèle Mango.
+     exemple:  
+      - s’il y a une ucd =pos.eq —> chercher les motifs de ra, dec ou lon, lat et les erreurs
+      - s’il y a  une ucd=phot —> chercher les colonnes qui peuvent remplir une magnitude, etc .
 
+     cela ferait appel a du raisonnement connaissant le modèle Mango.
 
 Rapport de stage :
 Action Joann : envoyer le plan vers le 22 aout 
