@@ -4,7 +4,7 @@ Ce tutoriel fonctionne sous Ubuntu et plus largement sous Linux, je ne garantis 
 
 # Récupérer les fichiers
 
-Il faut tout d'abord faire un clone grâce à la commande : git clone --recurse-submodules (elle permet de copier en même temps les fichiers du submodule vollt).
+Il faut tout d'abord faire un clone grâce à la commande : ``git clone --recurse-submodules`` (elle permet de copier en même temps les fichiers du submodule vollt).
 
 # Packages à installer
 
