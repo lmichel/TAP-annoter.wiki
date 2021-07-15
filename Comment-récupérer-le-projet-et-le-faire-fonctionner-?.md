@@ -14,7 +14,7 @@ Une fois tout ces packages installés, vous-êtes prêt à configurer votre mach
 
 # Le serveur
 
-Nous allons utiliser un serveur Apache Tomcat pour faire fonctionner l'application. Pour la configuration, il faudra en particulier regarder les fichiers contenus dans src/main/webapps. La configuration est déjà prévue pour les tables que j'ai essayé, mais si vous voulez changer de table il faudra adapter le fichier FICHIER_TAP.xml en conséquence (se baser sur le modèle de ce qui a déjà été fait, ça se comprend assez bien). Il faut aussi ensuite créer ce serveur dans Eclipse. Pour ce faire, il faut aller dans File -> New -> Other -> Server -> Sélctionner Tomcat v9.0 server avec Apache Tomcat v9.0 comme Runtime environment. Une fois le serveur crée, il faut ouvrir la perspective serveur depuis Window -> Show View -> Servers. D'ici, vous pourrez double cliquer sur le serveur pour voir apparaître une fenêtre de configuration. Ici, il faudra s'assurer que Tomcat admin port est à 8008, et mettre le port HTTP/1.1 à 8081.
+Nous allons utiliser un serveur Apache Tomcat pour faire fonctionner l'application. Pour la configuration, il faudra en particulier regarder les fichiers contenus dans src/main/webapps. La configuration est déjà prévue pour les tables que j'ai essayé, mais si vous voulez changer de table il faudra adapter le fichier FICHIER_TAP.xml en conséquence (se baser sur le modèle de ce qui a déjà été fait, ça se comprend assez bien). Il faut aussi ensuite créer ce serveur dans Eclipse. Pour ce faire, il faut aller dans File -> New -> Other -> Server -> Sélctionner Tomcat v9.0 server avec Apache Tomcat v9.0 comme Runtime environment. Une fois le serveur crée, il faut ouvrir la perspective serveur depuis Window -> Show View -> Servers. D'ici, vous pourrez double cliquer sur le serveur pour voir apparaître une fenêtre de configuration. Ici, il faudra s'assurer que Tomcat admin port est à 8008, et mettre le port HTTP/1.1 à 8081. Il faudra aussi regarder en haut à gauche dans "General information" que le configuration path est le bon, à savoir TAP-ANNOTER/src/main/webapps (autrement il prend le dossier par défaut).
 
 # La config Eclipse
 
@@ -31,7 +31,7 @@ Une fois ceci fait, votre config Eclipse devrait être prête.
 # La BDD
 
 Les tables sur lesquelles vous voulez travailler doivent être dans votre BDD en local. Pour ce faire, nous allons utiliser PostgreSQL comme indiqué plus haut.
-Il va falloir créer une base que vous appelerez base_tap (ou autrement mais il faudra modifier la ligne 8 du fichier context.xml dans META-INF) avec la commande create_db base_tap. A noter que si vous n'avez pas les bons droits, cela ne fonctionnera pas. Personnelement j'ai palié au problème lors du lancement de postgres en le lançant avec sudo -u postgres -i, mais je sais qu'il y a des solutions plus propres.
+Il va falloir créer une base que vous appelerez base_tap (ou autrement mais il faudra modifier la ligne 8 du fichier context.xml dans webapps/META-INF) avec la commande create_db base_tap. A noter que si vous n'avez pas les bons droits, cela ne fonctionnera pas. Personnelement j'ai palié au problème lors du lancement de postgres en le lançant avec sudo -u postgres -i, mais je sais qu'il y a des solutions plus propres.
 
 Il faut aussi créer le user tap_user grâce à la commande createuser 
 
@@ -39,7 +39,7 @@ tap_user -W pass (encore une fois, libre à vous de changer ce nom et ce mot de 
 
 Vous pouvez ensuite aller dans psql en utilisant la commande psql base_tap (ou l'autre nom que vous aurez choisi).
 
-Ensuite il faudra créer les schémas dans lesquelles vous voulez mettre votre table, chez moi ils sont appelés chandra et column_grouping, si vous ne mettez pas les mêmes noms il faudra adapter le FICHIER_TAP.xml dans webapps.
+Ensuite il faudra créer les schémas dans lesquelles vous voulez mettre votre table, chez moi ils sont appelés chandra et column_grouping, si vous ne mettez pas les mêmes noms il faudra adapter le FICHIER_TAP.xml dans webapps. A noter que ce fichier permet de créer le TAP_SCHEMA automatiquement, néanmoins il faudra l'adapter si vous rajoutez des tables (le modifier en ajoutant dedans les lignes nécessaires sur le modèle de ce qui a déjà été fait).
 
 Pour éviter les problèmes de droit, on fera un GRANT ALL on votre_schema TO votre_user;
 
@@ -47,7 +47,7 @@ Ceci étant fait, il va falloir créer les tables à proprement parler. Pour ce 
 
 :warning: Si il y a des majuscules dans les noms, il convient d'utiliser des quotes (préferez ' qui a tendance à moins planter que ").
 
-Le nom des tables doit aussi être le même que dans le FICHIER_TAP.xml. 
+Le nom des tables doit aussi être le même que dans le FICHIER_TAP.xml du webapps. 
 
 Une fois vos tables créés, il faut les remplir. Pour ce faire, le plus simple est d'utiliser un format tsv (obtenu sur vizier par exemple) avec la commande COPY. Personnelement, j'ai tendance à l'utiliser avec des barres verticales de cette manière : COPY nom_de_la_table FROM 'chemin du fichier' DELIMITER '|' NULL'';
 
@@ -58,3 +58,13 @@ Une fois que cette commande est passée, vous en avez normalement terminé avec 
 # L'utilisation
 
 Maintenant que tout est prêt, vous allez pouvoir utiliser l'application en démarrant votre serveur (clic droit sur le projet -> Run as -> Run on server). Ensuite, ouvrez un navigateur de votre choix et aller à l'adresse : localhost:8081/TAP-Annoter. Vous devriez arriver sur une interface de TAP dans laquelle vous allez pouvoir éxecuter vos requêtes. Attention à bien sélectionner le format votable/td si vous voulez utiliser le mapping.
+
+# La config du mapping
+
+Les composants de mapping sont entreposés dans tap_annoter/config/mapping_components. C'est donc ici que vous devrez modifier ou ajouter des fichiers XML de mapping si jamais ils ne sont plus adaptés au modèle mango en cas d'évolution par exemple, ou si vous constater des problèmes lors de l'annotation des VOTables.
+
+Les fichiers de configuration de mapping des tables sont des fichiers json. Ils se trouvent dans tap_annoter/config/usecases-conf. Il faut qu'ils aient le même nom que la table dont il renseignent le mapping, schéma compris. Exemple : pour annoter la table chandra_table qui est dans le schéma chandra et qu'on appelle en SQL par chandra.chandra_table, il faut un fichier chandra.chandra_table.mango.config.json. Un nom différent entraînera une erreur qui empechera le mapping. Si vous souhaitez faire différement il faudra modifier le code, au niveau de CustomVOTableFormat.java.
+
+# Aller plus loin
+
+Pour comprendre le squelette et le fonctionnement du code, je vous invite à lire les README qui sont dans chaque dossiers et qui expliquent à quoi servent les classes à l'interieur, ainsi que le code directement qui est commenté à cet effet. A noter que certains fichier sont inutiles, mais que je le préciserais dans le code ou dans le README.
