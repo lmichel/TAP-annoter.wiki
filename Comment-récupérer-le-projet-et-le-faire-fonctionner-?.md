@@ -31,15 +31,13 @@ Une fois ceci fait, votre config Eclipse devrait être prête.
 # La BDD
 
 Les tables sur lesquelles vous voulez travailler doivent être dans votre BDD en local. Pour ce faire, nous allons utiliser PostgreSQL comme indiqué plus haut.
-Il va falloir créer une base que vous appelerez base_tap (ou autrement mais il faudra modifier la ligne 8 du fichier context.xml dans webapps/META-INF) avec la commande create_db base_tap. A noter que si vous n'avez pas les bons droits, cela ne fonctionnera pas.
+Il va falloir créer une base que vous appelerez base_tap (ou autrement mais il faudra modifier la ligne 8 du fichier context.xml dans webapps/META-INF) avec la commande ``create_db base_tap``. A noter que si vous n'avez pas les bons droits, cela ne fonctionnera pas.
 
-Il faut aussi créer le user tap_user grâce à la commande createuser 
+Il faut aussi créer le user tap_user grâce à la commande ``createuser tap_user -W pass`` (encore une fois, libre à vous de changer ce nom et ce mot de passe mais il faudra aller modifier context.xml)
 
-tap_user -W pass (encore une fois, libre à vous de changer ce nom et ce mot de passe mais il faudra aller modifier context.xml)
+Vous pouvez ensuite aller dans psql en utilisant la commande ``psql base_tap`` (ou l'autre nom que vous aurez choisi).
 
-Vous pouvez ensuite aller dans psql en utilisant la commande psql base_tap (ou l'autre nom que vous aurez choisi).
-
-Ensuite il faudra créer les schémas dans lesquelles vous voulez mettre votre table, chez moi ils sont appelés chandra et column_grouping, si vous ne mettez pas les mêmes noms il faudra adapter le FICHIER_TAP.xml dans webapps. A noter que ce fichier permet de créer le TAP_SCHEMA automatiquement, néanmoins il faudra l'adapter si vous rajoutez des tables (le modifier en ajoutant dedans les lignes nécessaires sur le modèle de ce qui a déjà été fait).
+Ensuite il faudra créer les schémas dans lesquelles vous voulez mettre votre table, chez moi ils sont appelés chandra et column_grouping, si vous ne mettez pas les mêmes noms il faudra adapter le FICHIER_TAP.xml dans webapps. A noter que ce fichier permet de créer le TAP_SCHEMA automatiquement, néanmoins il faudra l'adapter si vous rajoutez des tables (le modifier en ajoutant dedans les lignes nécessaires sur le modèle de ce qui a déjà été fait). Si vous changer le nom de ce fichier ou souhaitez faire le TAP_SCHEMA vous même, il faudra éditer tap.properties. Pour comprendre comment ce fichier fonctionne je vous renvoie à ce tutoriel : http://cdsportal.u-strasbg.fr/taptuto/gettingstarted_file.html
 
 Pour éviter les problèmes de droit, on fera un GRANT ALL on votre_schema TO votre_user;
 
