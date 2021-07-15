@@ -78,3 +78,7 @@ Le rôle des différents répertoires est résumé ici :
 * lib : ce dossier contient les libs nécessaires pour faire fonctionner les annotations
 
 * test : ce dossier est voué à recevoir tout les fichiers de tests, tsv, json etc, ainsi que les résultats (dans results)
+
+# Réponses à certains soucis
+
+Si vous n'arrivez plus à cloner le git avec le submodule, il faudra faire la commande ``git submodule update --remote`` et cela devrait fonctionner.
