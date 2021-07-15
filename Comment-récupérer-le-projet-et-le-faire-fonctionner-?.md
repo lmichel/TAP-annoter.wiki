@@ -66,3 +66,15 @@ Les fichiers de configuration de mapping des tables sont des fichiers json. Ils 
 # Aller plus loin
 
 Pour comprendre le squelette et le fonctionnement du code, je vous invite à lire les README qui sont dans chaque dossiers et qui expliquent à quoi servent les classes à l'interieur, ainsi que le code directement qui est commenté à cet effet. A noter que certains fichier sont inutiles, mais que je le préciserais dans le code ou dans le README.
+
+# Globalement
+
+Le rôle des différents répertoires est résumé ici : 
+
+* config : c'est un dossier ou on mettra les composants du mapping en XML (même si il y a des JSON dedans ils sont inutiles) ainsi que les descriptions des annotations des tables en JSON.
+
+* src : ce répertoire contient tout les fichiers de code. Vous trouverez dedans mapper, le code qui ajoute chaque measure, vollt_tuning, la surcharge de la classe VOTableFormat de vollt et utils, des classes d'outils.
+
+* lib : ce dossier contient les libs nécessaires pour faire fonctionner les annotations
+
+* test : ce dossier est voué à recevoir tout les fichiers de tests, tsv, json etc, ainsi que les résultats (dans results)
