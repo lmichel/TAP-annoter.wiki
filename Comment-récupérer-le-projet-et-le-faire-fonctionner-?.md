@@ -31,7 +31,7 @@ Une fois ceci fait, votre config Eclipse devrait être prête.
 # La BDD
 
 Les tables sur lesquelles vous voulez travailler doivent être dans votre BDD en local. Pour ce faire, nous allons utiliser PostgreSQL comme indiqué plus haut.
-Il va falloir créer une base que vous appelerez base_tap (ou autrement mais il faudra modifier la ligne 8 du fichier context.xml dans webapps/META-INF) avec la commande create_db base_tap. A noter que si vous n'avez pas les bons droits, cela ne fonctionnera pas. Personnelement j'ai palié au problème lors du lancement de postgres en le lançant avec sudo -u postgres -i, mais je sais qu'il y a des solutions plus propres.
+Il va falloir créer une base que vous appelerez base_tap (ou autrement mais il faudra modifier la ligne 8 du fichier context.xml dans webapps/META-INF) avec la commande create_db base_tap. A noter que si vous n'avez pas les bons droits, cela ne fonctionnera pas.
 
 Il faut aussi créer le user tap_user grâce à la commande createuser 
 
