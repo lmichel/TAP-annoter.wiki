@@ -20,6 +20,8 @@ Nous allons utiliser un serveur Apache Tomcat pour faire fonctionner l'applicati
 
 La config Eclipse peut-être un peu fastidieuse. Il s'agit tout d'abord d'ouvrir le projet depuis File -> Open projects from file System et sélectionner le clone du git effectué au préalable. Une fois le projet ouvert, il faut configurer certaines choses : 
 
+- Tout d'abord, faites clic droit sur le projet -> properties -> Project Facets -> il faut cocher Java et Dynamic Web Module (si vous ne faites pas ça vous ne pourrez pas configurer correctement la suite)
+
 - Le buildpath en allant regarder dans lib (au niveau de vollt) et dans lib (au niveau de tap_annoter) et en faisant clic droit sur chaque .jar -> add to buildpath.
 
 - Le classpath, on fait un clic droit sur le projet -> Properties -> Java Build Path -> Add Folder et il faut ajouter les dossiers src et test de vollt, src de tap_annoter, mapping_components et usecases_conf de tap_annoter (dans config).
@@ -69,7 +71,7 @@ Pour comprendre le squelette et le fonctionnement du code, je vous invite à lir
 
 # Globalement
 
-Le rôle des différents répertoires de tap_annoter est résumé ici : 
+Le rôle des différents répertoires de ``tap_annoter`` est résumé ici : 
 
 * config : c'est un dossier ou on mettra les composants du mapping en XML (même si il y a des JSON dedans ils sont inutiles) ainsi que les descriptions des annotations des tables en JSON. Dans ce dossier il y a 2 sous dossiers, respectivement mapping_components pour les composants du mapping et usecases-conf pour les descriptions d'annotations en JSON.
 
