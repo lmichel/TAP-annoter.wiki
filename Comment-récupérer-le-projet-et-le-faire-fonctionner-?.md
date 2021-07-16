@@ -26,7 +26,7 @@ La config Eclipse peut-être un peu fastidieuse. Il s'agit tout d'abord d'ouvrir
 
 - Le classpath, on fait un clic droit sur le projet -> Properties -> Java Build Path -> Add Folder et il faut ajouter les dossiers src et test de vollt, src de tap_annoter, mapping_components et usecases_conf de tap_annoter (dans config).
 
-- Le deployement assembly, on fait clic droit sur le projet -> Properties -> Deployment assembly puis on clique sur add et on ajoute tout les libs (avec Add -> Build path entries), avec pour deploy path WEB-INF/lib (automatique normalement), puis les sources de vollt et tap_annoter (Add -> Folder), avec pour deploy path WEB-INF/classes, on déploit aussi usecases_conf et mapping_components dans ce dossier (automatique normalement toujours), puis on deploie enfin webapp (main/src/webapps) dans ce même dossier.
+- Le deployement assembly, on fait clic droit sur le projet -> Properties -> Deployment assembly puis on clique sur add et on ajoute tout les libs (avec Add -> Build path entries), avec pour deploy path WEB-INF/lib (automatique normalement), puis les sources de vollt et tap_annoter (Add -> Folder), avec pour deploy path WEB-INF/classes, on déploit aussi usecases_conf et mapping_components dans ce dossier (automatique normalement toujours), puis on deploie enfin webapp (src/main/webapps) dans ce même dossier.
 
 Une fois ceci fait, votre config Eclipse devrait être prête.
 
@@ -63,11 +63,11 @@ Maintenant que tout est prêt, vous allez pouvoir utiliser l'application en dém
 
 Les composants de mapping sont entreposés dans tap_annoter/config/mapping_components. C'est donc ici que vous devrez modifier ou ajouter des fichiers XML de mapping si jamais ils ne sont plus adaptés au modèle mango en cas d'évolution par exemple, ou si vous constater des problèmes lors de l'annotation des VOTables.
 
-Les fichiers de configuration de mapping des tables sont des fichiers json. Ils se trouvent dans tap_annoter/config/usecases-conf. Il faut qu'ils aient le même nom que la table dont il renseignent le mapping, schéma compris. Exemple : pour annoter la table chandra_table qui est dans le schéma chandra et qu'on appelle en SQL par chandra.chandra_table, il faut un fichier chandra.chandra_table.mango.config.json. Un nom différent entraînera une erreur qui empechera le mapping. Si vous souhaitez faire différement il faudra modifier le code, au niveau de CustomVOTableFormat.java.
+Les fichiers de configuration de mapping des tables sont des fichiers json. Ils se trouvent dans tap_annoter/config/usecases-conf. Il faut qu'ils aient le même nom que la table dont il renseignent le mapping, schéma compris. Exemple : pour annoter la table chandra_table qui est dans le schéma chandra et qu'on appelle en SQL par chandra.chandra_table, il faut un fichier chandra.chandra_table.mango.config.json. Un nom différent entraînera une erreur qui empechera le mapping. Si vous souhaitez faire différement il faudra modifier le code, au niveau de tap_annoter/src/vollt_tuning/CustomVOTableFormat.java.
 
 # Aller plus loin
 
-Pour comprendre le squelette et le fonctionnement du code, je vous invite à lire les README qui sont dans chaque dossiers et qui expliquent à quoi servent les classes à l'interieur, ainsi que le code directement qui est commenté à cet effet. A noter que certains fichier sont inutiles, mais que je le préciserais dans le code ou dans le README.
+Pour comprendre le squelette et le fonctionnement du code, je vous invite à lire les README qui sont dans chaque dossiers et qui expliquent à quoi servent les classes à l'interieur, ainsi que le code directement qui est commenté à cet effet. A noter que certains fichiers sont inutiles, mais que je le préciserais dans le code ou dans le README.
 
 # Globalement
 
