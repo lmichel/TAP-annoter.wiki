@@ -98,3 +98,5 @@ Implémentation de la réference au JSON dans le TAP_SCHEMA
 Annotation à la volée plus tard ?
 
 Sélections de certaines colonnes uniquement avec mapping adapté
+
+Ajouter du code pour supprimer les champs qui n'ont pas de valeur
