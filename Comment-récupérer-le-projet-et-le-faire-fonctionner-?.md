@@ -82,3 +82,17 @@ Le rôle des différents répertoires est résumé ici :
 # Réponses à certains soucis
 
 Si vous n'arrivez plus à cloner le git avec le submodule, il faudra faire la commande ``git submodule update --remote`` et cela devrait fonctionner.
+
+Le code qui se lance semble être une ancienne version -> votre buildpath est surement mal configuré
+
+Erreur SQL driver m'empeche d'accéder à l'interface de TAP -> le .jar postgresql n'est pas dans votre deployment assembly
+
+# Améliorations à apporter
+
+Il faut gérer les erreurs qui sont traitées un peu à la va vite pour l'instant.
+
+Implémentation de la réference au JSON dans le TAP_SCHEMA
+
+Annotation à la volée plus tard ?
+
+Sélections de certaines colonnes uniquement avec mapping adapté
