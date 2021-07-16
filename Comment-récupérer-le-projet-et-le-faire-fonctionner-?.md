@@ -69,9 +69,9 @@ Pour comprendre le squelette et le fonctionnement du code, je vous invite à lir
 
 # Globalement
 
-Le rôle des différents répertoires est résumé ici : 
+Le rôle des différents répertoires de tap_annoter est résumé ici : 
 
-* config : c'est un dossier ou on mettra les composants du mapping en XML (même si il y a des JSON dedans ils sont inutiles) ainsi que les descriptions des annotations des tables en JSON.
+* config : c'est un dossier ou on mettra les composants du mapping en XML (même si il y a des JSON dedans ils sont inutiles) ainsi que les descriptions des annotations des tables en JSON. Dans ce dossier il y a 2 sous dossiers, respectivement mapping_components pour les composants du mapping et usecases-conf pour les descriptions d'annotations en JSON.
 
 * src : ce répertoire contient tout les fichiers de code. Vous trouverez dedans mapper, le code qui ajoute chaque measure, vollt_tuning, la surcharge de la classe VOTableFormat de vollt et utils, des classes d'outils.
 
