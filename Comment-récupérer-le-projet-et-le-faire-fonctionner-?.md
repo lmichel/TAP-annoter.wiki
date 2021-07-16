@@ -49,7 +49,7 @@ Ceci étant fait, il va falloir créer les tables à proprement parler. Pour ce 
 
 Le nom des tables doit aussi être le même que dans le FICHIER_TAP.xml du webapps. 
 
-Une fois vos tables créés, il faut les remplir. Pour ce faire, le plus simple est d'utiliser un format tsv (obtenu sur vizier par exemple) avec la commande COPY. Personnelement, j'ai tendance à l'utiliser avec des barres verticales de cette manière : COPY nom_de_la_table FROM 'chemin du fichier' DELIMITER '|' NULL'';
+Une fois vos tables créés, il faut les remplir. Pour ce faire, le plus simple est d'utiliser un format tsv (obtenu sur vizier par exemple, celui de chandra est dans tap_annoter/test) avec la commande COPY. Personnelement, j'ai tendance à l'utiliser avec des barres verticales de cette manière : COPY nom_de_la_table FROM 'chemin du fichier' DELIMITER '|' NULL'';
 
 :warning: Si il y a des champs vides dans votre table, assurez vous qu'ils correspondent à la chaine que vous avez spécifier dans NULL ci-dessus.
 
