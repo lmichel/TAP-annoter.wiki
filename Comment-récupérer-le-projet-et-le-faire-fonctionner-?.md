@@ -14,7 +14,9 @@ Une fois tout ces packages installés, vous-êtes prêt à configurer votre mach
 
 # Le serveur
 
-Nous allons utiliser un serveur Apache Tomcat pour faire fonctionner l'application. Pour la configuration, il faudra en particulier regarder les fichiers contenus dans src/main/webapps. La configuration est déjà prévue pour les tables que j'ai essayé, mais si vous voulez changer de table il faudra adapter le fichier FICHIER_TAP.xml en conséquence (se baser sur le modèle de ce qui a déjà été fait, ça se comprend assez bien). Il faut aussi ensuite créer ce serveur dans Eclipse. Pour ce faire, il faut aller dans File -> New -> Other -> Server -> Sélctionner Tomcat v9.0 server avec Apache Tomcat v9.0 comme Runtime environment. Une fois le serveur crée, il faut ouvrir la perspective serveur depuis Window -> Show View -> Servers. D'ici, vous pourrez double cliquer sur le serveur pour voir apparaître une fenêtre de configuration. Ici, il faudra s'assurer que Tomcat admin port est à 8008, et mettre le port HTTP/1.1 à 8081. Il faudra aussi regarder en haut à gauche dans "General information" que le configuration path est le bon, à savoir TAP-ANNOTER/src/main/webapps (autrement il prend le dossier par défaut).
+Nous allons utiliser un serveur Apache Tomcat pour faire fonctionner l'application. Pour la configuration, il faudra en particulier regarder les fichiers contenus dans src/main/webapps. La configuration est déjà prévue pour les tables que j'ai essayé, mais si vous voulez changer de table il faudra adapter le fichier FICHIER_TAP.xml en conséquence (se baser sur le modèle de ce qui a déjà été fait, ça se comprend assez bien). Il faut aussi ensuite créer ce serveur dans Eclipse. Pour ce faire, il faut aller dans File -> New -> Other -> Server -> Sélctionner Tomcat v9.0 server avec Apache Tomcat v9.0 comme Runtime environment. Une fois le serveur crée, il faut ouvrir la perspective serveur depuis Window -> Show View -> Servers. D'ici, vous pourrez double cliquer sur le serveur pour voir apparaître une fenêtre de configuration. Ici, il faudra s'assurer que Tomcat admin port est à 8008, et mettre le port HTTP/1.1 à 8081. Il faudra aussi regarder en haut à gauche dans "General information" que le configuration path est le bon, à savoir 
+
+⚠️ ⚠️  TAP-ANNOTER/src/main/webapps (autrement il prend le dossier par défaut). ⚠️ ⚠️ 
 
 # La config Eclipse
 
@@ -26,7 +28,7 @@ La config Eclipse peut-être un peu fastidieuse. Il s'agit tout d'abord d'ouvrir
 
 - Le classpath, on fait un clic droit sur le projet -> Properties -> Java Build Path -> Add Folder et il faut ajouter les dossiers src et test de vollt, src de tap_annoter, mapping_components et usecases_conf de tap_annoter (dans config).
 
-- Le deployement assembly, on fait clic droit sur le projet -> Properties -> Deployment assembly puis on clique sur add et on ajoute tout les libs (avec Add -> Build path entries), avec pour deploy path WEB-INF/lib (automatique normalement), puis les sources de vollt et tap_annoter (Add -> Folder), avec pour deploy path WEB-INF/classes, on déploit aussi usecases_conf et mapping_components dans ce dossier (automatique normalement toujours), puis on deploie enfin webapp (src/main/webapps) dans ce même dossier. Si sub_module/vollt/test est présent ici, vous pouvez l'enlever.
+- Le deployement assembly, on fait clic droit sur le projet -> Properties -> Deployment assembly puis on clique sur add et on ajoute tout les libs (avec Add -> Build path entries), avec pour deploy path WEB-INF/lib (automatique normalement), puis les sources de vollt et tap_annoter (Add -> Folder), avec pour deploy path WEB-INF/classes, on déploit aussi usecases_conf et mapping_components dans ce dossier (automatique normalement toujours), puis on deploie enfin webapp (TAP_ANNOTER/src/main/webapps) dans ce même dossier. Si sub_module/vollt/test est présent ici, vous pouvez l'enlever.
 
 Une fois ceci fait, votre config Eclipse devrait être prête.
 
@@ -41,7 +43,7 @@ Vous pouvez ensuite aller dans psql en utilisant la commande ``psql base_tap`` (
 
 Ensuite il faudra créer les schémas dans lesquelles vous voulez mettre votre table, chez moi ils sont appelés chandra et column_grouping, si vous ne mettez pas les mêmes noms il faudra adapter le FICHIER_TAP.xml dans webapps. A noter que ce fichier permet de créer le TAP_SCHEMA automatiquement, néanmoins il faudra l'adapter si vous rajoutez des tables (le modifier en ajoutant dedans les lignes nécessaires sur le modèle de ce qui a déjà été fait). Si vous changer le nom de ce fichier ou souhaitez faire le TAP_SCHEMA vous même, il faudra éditer tap.properties. Pour comprendre comment ce fichier fonctionne je vous renvoie à ce tutoriel : http://cdsportal.u-strasbg.fr/taptuto/gettingstarted_file.html
 
-Pour éviter les problèmes de droit, on fera un GRANT ALL on votre_schema TO votre_user;
+Pour éviter les problèmes de droit, on fera un GRANT ALL on votre_schema TO votre_user; Il faut aussi penser à faire un GRANT ALL ON votre_table TO votre_user; !
 
 Ceci étant fait, il va falloir créer les tables à proprement parler. Pour ce faire, on va d'abord utiliser la commande CREATE TABLE avec toutes les colonnes et leur datatype. 
 
@@ -88,6 +90,8 @@ Si vous n'arrivez plus à cloner le git avec le submodule, il faudra faire la co
 Le code qui se lance semble être une ancienne version -> votre buildpath est surement mal configuré
 
 Erreur SQL driver m'empeche d'accéder à l'interface de TAP -> le .jar postgresql n'est pas dans votre deployment assembly
+
+Pas de mapping ? Attention à bien enlever le saut de ligne présent dans la requête !
 
 # Améliorations à apporter
 
